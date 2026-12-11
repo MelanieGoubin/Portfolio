@@ -8,28 +8,41 @@ Version: 1.0
 
 @import url('https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600;700&display=swap');
 
-
-/* ===== TYPOGRAPHIE DU SITE ===== */
+:root {
+    --font-principale: 'EB Garamond', serif;
+    --vague-chocolat: url("images/Vague Chocolat.png");
+}
 
 body,
 button,
 input,
 textarea,
-select {
-    font-family: 'EB Garamond', serif;
+select,
+h1, h2, h3, h4, h5, h6,
+p,
+a,
+span,
+li,
+.main-navigation a,
+.navbar-nav a,
+.site-navigation a,
+.menu-item a,
+.home .site-title,
+.home .custom-header .entry-title,
+.home .custom-header .page-title,
+.home .custom-header h1,
+.home .custom-header .site-description,
+.home .custom-header .entry-content,
+.home .custom-header .header-description {
+    font-family: var(--font-principale) !important;
 }
-
-/* ===== MENU EN GARAMOND ===== */
 
 .main-navigation a,
 .navbar-nav a,
 .site-navigation a,
 .menu-item a {
-    font-family: 'EB Garamond', serif !important;
     font-weight: 400 !important;
 }
-
-/* ===== ICÔNE HOME ===== */
 
 #menu-portfolio-1 .menu-item-home > a::before {
     content: "⌂";
@@ -37,13 +50,10 @@ select {
     font-size: 0.9em;
 }
 
-/* ===== HERO ACCUEIL ===== */
-
 .home .site-title,
 .home .custom-header .entry-title,
 .home .custom-header .page-title,
 .home .custom-header h1 {
-    font-family: 'EB Garamond', serif !important;
     font-weight: 700 !important;
     font-size: 64px !important;
 }
@@ -51,14 +61,12 @@ select {
 .home .custom-header .site-description,
 .home .custom-header .entry-content,
 .home .custom-header .header-description {
-    font-family: 'EB Garamond', serif !important;
     font-size: 26px !important;
     font-weight: 400 !important;
 }
 
-/* Vague chocolat de la section À propos */
 #apropos {
-    background-image: url("images/Vague Chocolat.png") !important;
+    background-image: var(--vague-chocolat) !important;
     background-repeat: no-repeat !important;
     background-position: center 20% !important;
     background-size: 100% auto !important;
@@ -73,7 +81,7 @@ select {
     width: 100%;
     height: 260px;
 
-    background-image: url("images/Vague Chocolat.png");
+    background-image: var(--vague-chocolat);
     background-repeat: no-repeat;
     background-position: center;
     background-size: 100% auto;
@@ -87,9 +95,9 @@ select {
     z-index: 1;
 }
 
-/* Animation des cartes projets au survol */
 .carte-projet {
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease;
 }
 
 .carte-projet:hover {
@@ -97,16 +105,151 @@ select {
     box-shadow: 0 14px 30px rgba(0, 0, 0, 0.18);
 }
 
+.technologies {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
 
-body,
-button,
-input,
-textarea,
-select,
-h1, h2, h3, h4, h5, h6,
-p,
-a,
-span,
-li {
-    font-family: "EB Garamond", serif !important;
+.technologies span {
+    background: #EAD9C3;
+    color: #75401F;
+    padding: 8px 18px;
+    border-radius: 30px;
+    font-family: var(--font-principale);
+}
+
+/* Masquer la vague sur tablette et mobile */
+@media (max-width: 1024px) {
+
+    #apropos {
+        background-image: none !important;
+    }
+
+    .apropos::before {
+        display: none !important;
+    }
+}
+
+/* Responsive - À propos de moi */
+@media (max-width: 767px) {
+
+    #apropos {
+        flex-direction: column !important;
+        align-items: center !important;
+        gap: 20px !important;
+        padding: 30px 15px !important;
+    }
+
+    #apropos > div {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        box-sizing: border-box;
+    }
+
+    .apropos-section h2,
+    .apropos-section p {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+        text-align: center !important;
+    }
+}
+
+/* ---------- COMPÉTENCES DYNAMIQUES ---------- */
+
+.competences-dynamiques {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 15px;
+    width: 100%;
+    padding: 10px 10%;
+    box-sizing: border-box;
+}
+
+.competences-dynamiques .competence-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: #FFF8EF;
+    border-radius: 20px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
+    padding: 10px;
+    margin: 0 0 5px;
+    min-width: 0;
+}
+
+.competences-dynamiques .competence-card img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: contain;
+    margin: 0;
+    padding: 0;
+}
+
+.competences-dynamiques .competence-card h2 {
+    font-family: var(--font-principale);
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 21px;
+    text-align: center;
+    color: #000;
+    margin: 0;
+    padding: 9.375px 0 0;
+}
+
+/* Responsive - Compétences */
+
+@media (max-width: 767px) {
+
+    .competences-dynamiques {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        padding: 10px 15px;
+    }
+}
+
+/* ---------- CONTACTS DYNAMIQUES ---------- */
+
+.contacts-dynamiques {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 100px;
+    padding: 20px 15px;
+}
+
+.contacts-dynamiques a {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 44px;
+    height: 44px;
+    transition: transform 0.3s ease;
+}
+
+.contacts-dynamiques img {
+    display: block;
+    width: 30px;
+    height: 30px;
+    object-fit: contain;
+}
+
+.contacts-dynamiques a:hover {
+    transform: scale(1.15);
+}
+
+/* Responsive - Contact */
+
+@media (max-width: 767px) {
+
+    .contacts-dynamiques {
+        gap: 45px;
+    }
 }
